@@ -2,10 +2,10 @@
 
 // Version affichée dans le bandeau — à incrémenter à chaque déploiement
 // (permet de vérifier qu'un poste n'exécute pas une version en cache).
-export const APP_VERSION = "3.27";
+export const APP_VERSION = "3.28";
 
 import { DOCS } from "./endoc-docs.js";
-import { assembleDocs } from "./render.js";
+import { assembleDocs, FINESS } from "./render.js";
 import { listMedecins, saveMedecin, removeMedecin, exportMedecins, importMedecins, checkRpps } from "./doctors.js";
 import {
   listSections, addSection, listLocalDocs, saveLocalDoc, removeLocalDoc,
@@ -3014,3 +3014,84 @@ renderMedecinSelect();
 restoreSession();
 updateEmailButton();
 refresh();
+
+// Bon de transport isolé de l’envoi au patient et de la sauvegarde de session.
+function monterTransportDocHGE(currentPatient, currentMedecin, finess) {
+  const cible = document.getElementById('btn-parcours');
+  if (!cible || document.getElementById('btn-transport-dochge')) return;
+  const bouton = document.createElement('button');
+  bouton.type = 'button';
+  bouton.id = 'btn-transport-dochge';
+  bouton.className = 'ghost big';
+  bouton.textContent = 'Bon de transport';
+  bouton.style.cssText = 'width:100%;margin:0 0 8px';
+  bouton.setAttribute('aria-haspopup', 'dialog');
+  cible.after(bouton);
+
+  function contexte() {
+    const generique = document.getElementById('chk-generic').checked;
+    const p = generique ? null : currentPatient();
+    const m = generique ? null : currentMedecin();
+    // Créer des objets minimaux. Ne jamais copier le dossier ou la signature.
+    return {
+      patient: { nom: p?.nom || '', prenom: p?.prenom || '' },
+      medecin: { nom: m?.nom || '', rpps: m?.rpps || '' },
+      generique,
+      structure: generique ? {} : { nom: 'CHU de Montpellier', adresse: '80, avenue Augustin Fliche, 34295 Montpellier Cedex 5', finess }
+    };
+  }
+
+  bouton.addEventListener('click', () => {
+    if (document.getElementById('dialog-transport-dochge')) return;
+    const dialogue = document.createElement('dialog');
+    dialogue.id = 'dialog-transport-dochge';
+    dialogue.className = 'no-print';
+    dialogue.setAttribute('aria-label', 'Prescription médicale de transport');
+    dialogue.style.cssText = 'margin:auto;padding:0;width:98vw;height:96vh;height:96dvh;max-width:1600px;max-height:98vh;border:0;border-radius:12px;background:white;box-shadow:0 0 0 100vmax #06203688';
+    const barre = document.createElement('div');
+    barre.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;height:48px;padding:0 12px;color:#0d2b45;background:white;font-size:14px;font-weight:700';
+    const etat = document.createElement('span');
+    etat.setAttribute('role', 'status');
+    etat.textContent = 'Ouverture du bon…';
+    const fermer = document.createElement('button');
+    fermer.type = 'button';
+    fermer.className = 'ghost small';
+    fermer.textContent = 'Fermer';
+    fermer.title = 'Fermer et effacer la saisie du bon';
+    const cadre = document.createElement('iframe');
+    cadre.title = 'Transport, saisie et impression des deux volets';
+    cadre.referrerPolicy = 'no-referrer';
+    cadre.setAttribute('sandbox', 'allow-same-origin allow-scripts allow-modals allow-downloads');
+    cadre.style.cssText = 'display:block;width:100%;height:calc(100% - 48px);border:0;visibility:hidden';
+    function detruire() {
+      window.removeEventListener('pagehide', detruire);
+      cadre.remove();
+      if (dialogue.open) dialogue.close();
+      dialogue.remove();
+    }
+    fermer.addEventListener('click', detruire);
+    dialogue.addEventListener('close', detruire, { once: true });
+    dialogue.addEventListener('cancel', (e) => { e.preventDefault(); detruire(); });
+    window.addEventListener('pagehide', detruire, { once: true });
+    cadre.addEventListener('load', async () => {
+      if (!cadre.isConnected) return;
+      try {
+        await cadre.contentWindow.DocHGETransport.initialiser(contexte());
+        if (!cadre.isConnected) return;
+        etat.textContent = 'Bon de transport · La fermeture efface la saisie';
+        cadre.style.visibility = 'visible';
+      } catch {
+        cadre.remove();
+        etat.textContent = 'Ouverture impossible. Vérifiez la version du module de transport.';
+      }
+    }, { once: true });
+    // Source statique de confiance, identique pour tous les patients.
+    if (typeof transportHorsLigne === 'string') cadre.srcdoc = transportHorsLigne;
+    else cadre.src = './js/transport.html';
+    barre.append(etat, fermer);
+    dialogue.append(barre, cadre);
+    document.body.append(dialogue);
+    dialogue.showModal();
+  });
+}
+monterTransportDocHGE(currentPatient, currentMedecin, FINESS);

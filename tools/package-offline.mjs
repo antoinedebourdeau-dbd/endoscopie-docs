@@ -34,6 +34,11 @@ const ORDER = [
   "js/tpl-ordos.js",
   "js/tpl-fiches.js",
   "js/barcode.js",
+  "js/tpl-izinova.js",
+  "js/tpl-ordotypes.js",
+  "js/tpl-regimes.js",
+  "js/tpl-etp.js",
+  "js/tpl-parcours.js",
   "js/render.js",
   "js/doctors.js",
   "js/localdocs.js",
@@ -46,8 +51,10 @@ const bundle = ORDER.map((f) => {
   src = src.replace(/^export\s+/gm, "");
   return `// ===== ${f} =====\n${src}`;
 }).join("\n\n");
+// En file://, le parent ne peut pas accéder à un autre fichier local dans un iframe.
+const transport = JSON.stringify(readFileSync(join(ROOT, "js/transport.html"), "utf8"));
 const bundlePath = join(STAGE, "js-bundle.js");
-writeFileSync(bundlePath, `"use strict";\n(async () => {\n${bundle}\n})();\n`);
+writeFileSync(bundlePath, `"use strict";\n(async () => {\nconst transportHorsLigne = ${transport};\n${bundle}\n})();\n`);
 execSync(`node --check "${bundlePath}"`); // collision de noms / syntaxe → échec bruyant
 
 // index.html : script module → bundle classique

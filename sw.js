@@ -3,7 +3,7 @@
 // l'interface). Aucune donnée patient ne transite par le réseau ni n'est mise
 // en cache : les documents sont générés en mémoire, dans la page.
 // VERSION est synchronisée avec APP_VERSION par tools/deploy-pages.sh.
-const VERSION = "3.27";
+const VERSION = "3.28";
 const CACHE = "dochge-v" + VERSION;
 
 const SHELL = [
@@ -11,6 +11,7 @@ const SHELL = [
   "index.html",
   "css/app.css",
   "js/app.js",
+  "js/transport.html",
   "js/render.js",
   "js/barcode.js",
   "js/doctors.js",
