@@ -2,7 +2,7 @@
 
 // Version affichée dans le bandeau — à incrémenter à chaque déploiement
 // (permet de vérifier qu'un poste n'exécute pas une version en cache).
-export const APP_VERSION = "3.28";
+export const APP_VERSION = "3.29";
 
 import { DOCS } from "./endoc-docs.js";
 import { assembleDocs, FINESS } from "./render.js";
@@ -3027,6 +3027,7 @@ function monterTransportDocHGE(currentPatient, currentMedecin, finess) {
   bouton.style.cssText = 'width:100%;margin:0 0 8px';
   bouton.setAttribute('aria-haspopup', 'dialog');
   cible.after(bouton);
+  let calageTransport = null;
 
   function contexte() {
     const generique = document.getElementById('chk-generic').checked;
@@ -3037,6 +3038,7 @@ function monterTransportDocHGE(currentPatient, currentMedecin, finess) {
       patient: { nom: p?.nom || '', prenom: p?.prenom || '' },
       medecin: { nom: m?.nom || '', rpps: m?.rpps || '' },
       generique,
+      calage: generique ? null : calageTransport,
       structure: generique ? {} : { nom: 'CHU de Montpellier', adresse: '80, avenue Augustin Fliche, 34295 Montpellier Cedex 5', finess }
     };
   }
@@ -3064,6 +3066,12 @@ function monterTransportDocHGE(currentPatient, currentMedecin, finess) {
     cadre.setAttribute('sandbox', 'allow-same-origin allow-scripts allow-modals allow-downloads');
     cadre.style.cssText = 'display:block;width:100%;height:calc(100% - 48px);border:0;visibility:hidden';
     function detruire() {
+      if (cadre.isConnected && !document.getElementById('chk-generic').checked) {
+        try {
+          const reglage = cadre.contentWindow?.DocHGETransport?.calageValide?.();
+          calageTransport = reglage ? { x: reglage.x, y: reglage.y } : null;
+        } catch { calageTransport = null; }
+      }
       window.removeEventListener('pagehide', detruire);
       cadre.remove();
       if (dialogue.open) dialogue.close();

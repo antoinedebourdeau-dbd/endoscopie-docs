@@ -119,6 +119,133 @@
   #app .date-trajet p {flex:1;min-width:145px}
   #app #trajet-passe {color:#783d0a;background:#fff2df;padding:10px;margin-bottom:12px;border-radius:6px}
 }
+@media screen {
+  #app { --line:#d9e3ec; --green:#075d99; --ink:#142f48; }
+  #app .layout { width:97%; margin:12px auto 28px; gap:14px; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); }
+  #app .top { padding:8px max(1.5vw, (100% - 1430px) / 2); }
+  #app .top button { padding:6px 12px; font-size:13px; }
+  #app section { padding:12px 17px; }
+  #app :is(h2,summary) { font-size:16px; }
+  #app .idrow { grid-template-columns:1.04fr 1fr 146px; gap:10px; }
+  #app :is(input:not([type=checkbox],[type=radio]),select,textarea) { border-color:#bacbd8; padding:7px 9px; margin-top:3px; min-height:36px; }
+  #app :is(input,textarea,select,button,summary):focus-visible { outline:3px solid #65afeb; }
+  #app .titre { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px; }
+  #app .titre h2 { margin:0; }
+  #app button.petit { padding:6px 9px; border:1px solid #c8ddeb; background:#f4f9fd; font-size:12.5px; }
+  #app button.petit:enabled:hover { background:#e2f1ff; border-color:#71a7cc; }
+  #app button:disabled { cursor:default; opacity:.5; }
+  #app .seg { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; }
+  #app #modes { grid-template-columns:1.55fr 1fr 1.28fr 1fr; }
+  #app .chip { font-size:13px; padding:7px 9px; gap:6px; min-height:34px; }
+  #app .chip:hover { background:#f0f7fd; border-color:#71a7cc; }
+  #app .seg .chip { text-align:center; justify-content:center; font-weight:600; padding:7px 4px; min-height:38px; line-height:1.17; }
+  #app .seg input { position:absolute; width:1px; height:1px; opacity:0; }
+  #app .seg .chip:has(:focus-visible) { outline:3px solid #65afeb; outline-offset:2px; }
+  #app .seg .chip:has(:checked) { background:var(--green); color:white; border-color:var(--green); }
+  #app .seg .chip:has(:checked)::before { content:''; width:9px; height:5px; border-left:2px solid; border-bottom:2px solid; transform:translateY(-1px) rotate(-45deg); flex:none; }
+  #app .options { display:flex; flex-wrap:wrap; padding:7px 9px; gap:6px 16px; margin-top:6px; border-radius:5px; border:0; }
+  #app .options .inline { font-size:12.5px; gap:6px; }
+  #app :is(.sens-bloc,#lieubloc,#libre) { margin-top:10px; }
+  #app .lieux { display:grid; grid-template-columns:90px 30px minmax(0,1fr); align-items:center; gap:8px; }
+  #app .lieux.inverse { grid-template-columns:minmax(0,1fr) 30px 90px; }
+  #app .inverse .soins { order:-2; }
+  #app .inverse #fleche { order:-1; }
+  #app .chez { display:grid; font-weight:600; font-size:13px; gap:5px; }
+  #app .chez strong { font-size:15px; }
+  #app #fleche { color:var(--green); font-size:24px; text-align:center; }
+  #app .raccourci { min-height:21px; }
+  #app .raccourci button.lien { border:0; background:none; padding:1px 3px; text-decoration:underline; text-underline-offset:2px; }
+  #app #lieu { line-height:1.32; min-height:54px; }
+  #app #libre > * + * { margin-top:8px; }
+  #app :is(#frequence,.count,.stepper) { display:flex; align-items:center; gap:8px; }
+  #app #frequence { margin-top:10px; justify-content:space-between; flex-wrap:wrap; }
+  #app .stepper { gap:0; }
+  #app .stepper button { width:38px; height:36px; font-size:19px; line-height:1; border:1px solid #bacbd8; padding:0; }
+  #app #moins { border-radius:7px 0 0 7px; }
+  #app #plus { border-radius:0 7px 7px 0; }
+  #app #nombre { width:46px; height:36px; border-radius:0; border-inline:0; font-size:16px; font-weight:650; text-align:center; margin:0; }
+  #app label.jour { font-weight:630; font-size:13px; }
+  #app #jour_trajet { margin:0; width:147px; }
+  #app .motif-titre { margin:10px 0 3px; }
+  #app .badge { background:#e9f4ff; color:#005894; white-space:nowrap; }
+  #app #motif { line-height:1.35; }
+  #app .ask { margin-block:5px; font-size:13px; }
+  #app .ask .chip { min-width:68px; min-height:32px; }
+  #app .ask:last-child { margin-bottom:0; }
+  #app .replie summary { font-size:14px; }
+  #app summary span { color:var(--green); font-weight:500; font-size:13px; letter-spacing:0; }
+  #app .tools { padding:12px 14px; }
+  #app .tools .actions { flex-wrap:wrap; gap:7px; }
+  #app .tools .actions :is(button,select) { font-size:13px; padding:9px 10px; margin:0; min-height:40px; }
+  #app .notice { margin:8px 0; }
+  #app .papertray { padding:11px; }
+  #app .tabs button { padding-block:8px; }
+  #app .tabs { gap:12px; padding-inline:12px; }
+  @media(min-width:901px) and (max-width:1160px) {
+    #app .layout { width:98%; gap:9px; }
+    #app section { padding:11px; }
+    #app .seg .chip { font-size:12px; }
+    #app .tools .actions :is(button,select) { padding-inline:7px; font-size:12px; }
+    #app .tools { padding:9px; }
+    #app .tabs { gap:7px; padding-inline:7px; }
+    #app .tabs button { font-size:12px; }
+  }
+  @media(max-width:900px) {
+    #app .layout { margin-top:8px; }
+    #app .top { justify-content:space-between; padding:8px 12px; gap:6px; }
+    #app .barre-mobile { position:sticky; bottom:0; z-index:2; background:white; display:flex!important; align-items:center; justify-content:space-between; padding:9px 13px max(9px,env(safe-area-inset-bottom)); gap:6px; margin:0; box-shadow:0 -4px 12px #163a5615; border-top:1px solid var(--line); }
+    #app .barre-mobile a { color:var(--green); font-size:13px; }
+    #app .barre-mobile button { padding-inline:10px; font-size:13px; }
+    #app .chip,#app .ask .chip { min-height:38px; }
+    #app .options label { min-height:28px; }
+    #app .petit { min-height:35px; }
+  }
+  @media(max-width:590px) {
+    #app .top { justify-content:center; }
+    #app .brand svg { height:26px; }
+    #app section { padding:11px; }
+    #app .idrow { grid-template-columns:1fr 1fr; }
+    #app .idrow label:last-child { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    #app .idrow #dateAffichee { width:150px; margin:0; }
+    #app :is(#modes,#sens) { grid-template-columns:1fr 1fr; }
+    #app .seg .chip { min-height:40px; padding:6px 4px; }
+    #app .options { gap:1px; }
+    #app .titre { margin-bottom:8px; }
+    #app h2 { font-size:15px; }
+    #app #lieubloc { display:flex; align-items:stretch; flex-wrap:wrap; gap:3px; }
+    #app .chez { display:flex; gap:8px; align-items:center; }
+    #app #fleche { line-height:1; margin-left:6px; }
+    #app .soins { width:100%; }
+    #app .inverse .soins { order:-2; }
+    #app .inverse #fleche { margin-inline:0 6px; }
+    #app #lieu { min-height:81px; font-size:16px; }
+    #app :is(.jour,.count) { width:100%; justify-content:space-between; }
+    #app .stepper button { width:48px; height:40px; }
+    #app #nombre { width:52px; height:40px; }
+    #app .ask { flex-wrap:nowrap; gap:6px; padding:3px 0; }
+    #app .ask .chip { min-width:0; padding:6px; }
+    #app .ask .chips { gap:4px; }
+    #app #situations { display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+    #app .motif-titre label { line-height:1.2; }
+    #app .replie summary { flex-wrap:wrap; }
+    #app summary span:not(:empty) { order:2; width:100%; }
+    #app .tabs { gap:5px; padding-inline:7px; }
+    #app .tabs button { font-size:12px; }
+    #app button.petit { font-size:12px; padding-inline:7px; }
+  }
+}
+
+@media screen {
+  #app #ajustements { margin-top:9px; background:#f3f8fc; border-radius:6px; padding:8px 10px; }
+  #app #ajustements summary { color:var(--green); font-size:13px; margin:0; }
+  #app #ajustements p { margin-top:5px; }
+  #app #ajustements .line { margin-top:6px; }
+  #app .stepper #nombre { border-radius:0; }
+  #app #date { display:none; }
+  #app .jour { cursor:default; }
+  #app .chip { touch-action:manipulation; }
+  #app :is(button,input,textarea,select) { scroll-margin-block:22px 84px; }
+}
 
 [hidden],#impression {display:none!important}
 #attente {margin:2em auto;max-width:620px;text-align:center;font:16px/1.5 system-ui;color:#145b4c}
@@ -147,64 +274,76 @@
   </header>
   <div class="layout">
     <form id="saisie" autocomplete="off" spellcheck="false">
-      <section>
-        <h2><i>1</i> Bénéficiaire et prescription</h2>
+      <section class="ident">
         <div class="grid idrow">
-          <label>Nom<input id="nom" maxlength="64" required placeholder="Nom de naissance"></label>
+          <label>Nom du patient<input id="nom" maxlength="64" required placeholder="Nom de naissance"></label>
           <label>Prénom<input id="prenom" maxlength="63" required placeholder="Prénom"></label>
-          <label>Prescription du jour<input id="date" type="date" readonly aria-describedby="date-info"></label>
+          <label>Prescrit le<input id="date" type="hidden" readonly><input id="dateAffichee" type="text" readonly tabindex="-1" aria-describedby="date-info"></label>
         </div>
-        <p id="date-info">La date de prescription correspond au jour de délivrance. Signez les deux originaux à la main.</p>
-        <p>Le patient complète à la main son immatriculation, sa date de naissance, son adresse et les renseignements sur l’assuré.</p>
+        <p id="date-info" class="sr"></p>
       </section>
-      <section>
-        <h2><i>2</i> Situation et mode de transport</h2>
-        <fieldset><legend>Motifs de prise en charge <small>Plusieurs choix possibles</small></legend>
-          <div class="chips" id="situations"></div>
-          <label id="atblock" hidden>Date de l’accident du travail ou de la maladie professionnelle<input id="date_at_mp" type="date"></label>
-          <p>Parcours adulte. L’ALD non exonérante est désactivée depuis le 1<sup>er</sup> octobre 2026.</p>
-        </fieldset>
-        <fieldset><legend>Transport prescrit</legend>
-          <div class="chips" id="modes"></div>
+      <section class="itineraire">
+        <div class="titre">
+          <h2>Transport et trajet</h2>
+          <button type="button" class="petit" id="habituel" title="Rétablir VSL, domicile, Saint-Éloi et un aller-retour">
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5M3 8a7 7 0 1 1 1 6"/></svg>
+            Trajet habituel
+          </button>
+        </div>
+        <fieldset><legend class="sr">Mode de transport</legend>
+          <div class="seg" id="modes"></div>
           <div class="options" id="tapopts" hidden></div>
           <div class="options" id="ambopts" hidden></div>
           <div class="options" id="accoopts" hidden></div>
         </fieldset>
-      </section>
-      <section>
-        <h2><i>3</i> Trajet</h2>
-        <div class="date-trajet">
-          <label>Date du transport <small>Facultatif</small><input type="date" id="jour_trajet" min="1900-01-01" max="9999-12-31" aria-describedby="trajet-info"></label>
-          <p id="trajet-info">Cette date figure dans les commentaires du volet 1. Elle ne modifie pas la date de prescription.</p>
-        </div>
-        <p id="trajet-passe" role="status" hidden>Ce trajet est antérieur à la prescription. L’Assurance Maladie prévoit une prescription a posteriori en cas d’urgence médicale avec appel au centre 15, par un médecin de la structure d’admission.</p>
-        <fieldset><legend class="sr">Sens du trajet</legend><div class="chips" id="sens"></div></fieldset>
-        <div id="lieubloc" hidden>
-          <div class="raccourci"><label for="lieu">Structure de soins, nom et adresse</label>
-          <button type="button" id="steloi">Insérer Saint-Éloi</button></div>
-          <input id="lieu" maxlength="78" placeholder="Établissement, rue, code postal et ville">
+        <fieldset class="sens-bloc"><legend class="sr">Sens du trajet</legend><div class="seg" id="sens"></div></fieldset>
+        <div id="lieubloc" class="lieux">
+          <div class="chez"><span id="dom-label">Départ</span><strong>Domicile</strong></div>
+          <span id="fleche" aria-hidden="true">⇄</span>
+          <div class="soins">
+            <div class="raccourci"><label for="lieu" id="soins-label">Arrivée</label><button type="button" class="lien" id="steloi" hidden>Rétablir Saint-Éloi</button></div>
+            <textarea id="lieu" aria-labelledby="soins-label" rows="2" maxlength="78" placeholder="Nom et adresse du lieu de soins"></textarea>
+          </div>
         </div>
         <div id="libre" hidden></div>
-        <div class="line" id="retour">
-          <label class="inline">Transports itératifs<input id="nombre" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="Nb"></label>
+        <div id="frequence">
+          <div class="count">
+            <label id="countLabel" for="nombre">Nombre d’allers-retours</label>
+            <div class="stepper">
+              <button type="button" id="moins" aria-label="Retirer un transport">−</button>
+              <input id="nombre" title="Nombre de transports itératifs" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off">
+              <button type="button" id="plus" aria-label="Ajouter un transport">+</button>
+            </div>
+          </div>
+          <label class="inline jour" title="Facultative, sur le volet 1 uniquement">Date du trajet<input type="date" id="jour_trajet" min="1900-01-01" max="9999-12-31" aria-describedby="trajet-info"></label>
+          <span id="trajet-info" class="sr">Facultatif. Cette date figure au volet 1 uniquement et ne modifie pas la date de prescription.</span>
         </div>
+        <p id="trajet-passe" role="status" hidden>Ce trajet est antérieur à la prescription. L’Assurance Maladie prévoit une prescription a posteriori en cas d’urgence médicale avec appel au centre 15, par un médecin de la structure d’admission.</p>
       </section>
-      <section>
-        <h2><i>4</i> Justification médicale <span class="badge">Volet 1 uniquement</span></h2>
-        <label>Examen ou soins et justification du mode de transport
-          <textarea id="motif" maxlength="185" rows="3" placeholder="Précisez le motif du déplacement et les éléments cliniques pertinents."></textarea>
-        </label>
-        <div id="rare"></div>
+      <section class="medical">
+        <div class="titre"><h2>Situation et justification</h2></div>
+        <fieldset><legend class="sr">Situations de prise en charge, plusieurs réponses possibles</legend>
+          <div class="chips" id="situations"></div>
+          <label id="atblock" hidden>Date de l’accident du travail ou de la maladie professionnelle<input id="date_at_mp" type="date"></label>
+        </fieldset>
+        <div class="titre motif-titre"><label for="motif">Motif médical et justification du transport</label><span class="badge">Volet 1 uniquement</span></div>
+        <textarea id="motif" maxlength="185" rows="2" placeholder="Examen ou soin, puis raison du mode de transport choisi"></textarea>
       </section>
-      <section>
-        <h2><i>5</i> Prise en charge et urgence</h2>
+      <section class="prise">
+        <div class="titre"><h2>Prise en charge</h2><button class="petit" type="button" id="trois_non">Non aux 3 questions</button></div>
         <div id="questions"></div>
-        <fieldset><legend>Urgence éventuelle</legend><div id="urgences" class="chips"></div></fieldset>
-        <label id="urgbloc" hidden>Précision sur l’urgence<input id="urgence_precision" maxlength="45"></label>
       </section>
-      <section>
+      <section class="replie">
+        <details id="particulier">
+          <summary>Urgence ou maladie rare <span id="recap-rare"></span></summary>
+          <fieldset><legend class="sr">Urgence éventuelle</legend><div id="urgences" class="chips"></div></fieldset>
+          <label id="urgbloc" hidden>Précision sur l’urgence<input id="urgence_precision" maxlength="45"></label>
+          <div id="rare"></div>
+        </details>
+      </section>
+      <section class="replie">
         <details id="identite" open>
-          <summary><i>6</i> Prescripteur et établissement</summary>
+          <summary>Prescripteur et établissement <span id="recap-med"></span></summary>
           <div class="grid">
             <label>Nom et prénom du prescripteur<input id="medecin" maxlength="42"></label>
             <label>Numéro RPPS<input id="rpps" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" placeholder="11 chiffres"></label>
@@ -215,22 +354,26 @@
           <p>Vérifiez la structure et son identifiant. La signature reste manuscrite sur chaque original.</p>
         </details>
       </section>
-      <a class="mobile" href="#sortie">Voir l’aperçu et imprimer ↓</a>
+      <div class="mobile barre-mobile">
+          <a href="#sortie">Aperçu et réglages</a>
+          <button type="button" id="mobilePrint" class="primary">Imprimer</button>
+        </div>
     </form>
     <aside id="sortie" aria-label="Aperçu et impression">
       <div class="tools">
-        <div class="actions">
+        <div class="actions barre-choix">
           <select id="volets" aria-label="Volets à exporter ou imprimer">
             <option value="12">Les deux volets</option>
             <option value="1">Volet 1 seul</option>
             <option value="2">Volet 2 seul</option>
           </select>
           <button id="word" type="button" title="Télécharger la maquette Word">Word (.docx)</button>
-          <button id="imprimer" type="button" class="primary"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 7V2h10v5M5 15H2V7h16v8h-3M5 12h10v6H5zM14 9.5h2"/></svg><span>Imprimer</span></button>
+          <button id="imprimer" type="button" class="primary"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 7V2h10v5M5 15H2V7h16v8h-3M5 12h10v6H5zM14 9.5h2"/></svg><span>Imprimer la maquette</span></button>
         </div>
-        <p class="notice" id="note">Maquette 11574*06 pour essais. Utilisez les originaux pour la démarche.</p>
-        <label class="inline switch"><input id="calage" type="checkbox">Imprimer les données seules sur originaux 11574*07</label>
+        <p class="notice" id="note"></p>
+        <label class="inline switch"><input id="calage" type="checkbox">Imprimer sur les originaux 11574*07</label>
         <div id="reglages" hidden>
+          <details id="ajustements" open><summary>Calage de l’imprimante</summary>
           <p>Testez sur papier blanc, en A4 portrait à 100 %, recto simple, sans marges ni en-têtes. Superposez chaque feuille à l’original par transparence. Utilisez des feuilles séparées compatibles avec l’imprimante.</p>
           <div class="line">
             <label>Droite (mm)<input type="number" id="x" min="-10" max="10" step=".1" value="0"></label>
@@ -238,6 +381,7 @@
             <button type="button" id="test">Imprimer un test</button>
           </div>
           <p>Une valeur négative déplace le texte vers la gauche ou vers le haut.</p>
+          </details>
           <label class="inline"><input type="checkbox" id="verifie">J’ai vérifié le calage sur les originaux sélectionnés et relu la prescription.</label>
         </div>
         <div id="alerte" role="alert" hidden></div>
@@ -245,7 +389,7 @@
       <div class="preview">
         <div class="tabs">
           <button type="button" id="v1" aria-pressed="true">1 · Contrôle médical</button>
-          <button type="button" id="v2" aria-pressed="false">2 · Remboursement</button>
+          <button type="button" id="v2" aria-pressed="false" title="Le motif médical est exclu de ce volet">2 · Remboursement</button>
           <button type="button" id="zoom" aria-pressed="false" title="Agrandir ou réduire l’aperçu">Zoom +</button>
         </div>
         <div class="papertray"><div id="apercu" aria-label="Aperçu du volet sélectionné"></div></div>
@@ -423,11 +567,11 @@ function creerMoteur(ressources) {
     if(taille<6.5) throw Error('Texte trop long pour « '+f.desc+' ». Abrégez-le pour garder une impression lisible.');
     return {lignes,taille};
   }
-  function dessiner(v,n,impression) {
+  function dessiner(v,n,impression,champsSeuls=false) {
     if(n!==1&&n!==2)throw Error('Volet inconnu.');
     // Les identifiants des glyphes SVG restent propres à chaque feuille.
     const prefix=(impression?'tirage':'apercu')+n+'_';
-    let fond=fonds[n].replaceAll('@@ID@@',prefix);
+    const fond=champsSeuls?'':fonds[n].replaceAll('@@ID@@',prefix);
     let collecte='';
     for(const f of plans[n]){
       const {lignes,taille,cocher}=preparer(v,f);
@@ -443,10 +587,17 @@ function creerMoteur(ressources) {
         });
       }
     }
-    return fond+'<g font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#11273f">'+collecte+'</g></svg>';
+    if(champsSeuls)return collecte;
+    return fond+'<g data-champs="'+n+'" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#11273f">'+collecte+'</g></svg>';
   }
   function apercu(v,n,reglages=null){
     return reglages?window.DHSurimpression.svg(v,n,reglages):dessiner(v,n,false);
+  }
+  // Garder le fond vectoriel du même volet pendant la frappe.
+  function actualiser(cible,v,n,reglages){
+    const champs=!reglages && cible.querySelector(':scope > svg > g[data-champs="'+n+'"]');
+    if(champs)champs.innerHTML=dessiner(v,n,false,true);
+    else cible.innerHTML=apercu(v,n,reglages);
   }
   const flux=document.getElementById('impression');
   function effacer(){flux.replaceChildren();}
@@ -522,7 +673,7 @@ function creerMoteur(ressources) {
     document.body.append(lien);lien.click();lien.remove();
     setTimeout(()=>URL.revokeObjectURL(lien.href),45000);
   }
-  return Object.freeze({apercu,imprimer,word,fichier});
+  return Object.freeze({apercu,actualiser,imprimer,word,fichier});
 }
 
 (function(){
@@ -545,9 +696,15 @@ function creerMoteur(ressources) {
   const selected = () => [...val('volets')].map(Number);
   const calendrier = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Paris', year:'numeric', month:'2-digit', day:'2-digit'});
   const today = () => calendrier.format(new Date());
-  let generique=false;
+  let generique=false, reglagesValides=null;
+  // Seuls les décalages de l’imprimante sont conservés en mémoire pour la session.
+  function calageValide(){
+    return !generique && on('calage') && reglagesValides ? {...reglagesValides} : null;
+  }
   function actualiserDate(){
     const jour=generique?'':today();
+    const affichee=jour.split('-').reverse().join('/');
+    if($('dateAffichee').value!==affichee)$('dateAffichee').value=affichee;
     if($('date').value===jour)return false;
     $('date').value=jour;
     $('verifie').checked=false;
@@ -567,17 +724,19 @@ function creerMoteur(ressources) {
       $(target).append(item);
     }
   }
-  options('situations', {hospitalisation:'Entrée ou sortie d’hospitalisation',ald_exo:'ALD exonérante',at_mp:'AT / MP',maternite:'Engagement maternité'});
-  options('modes', {tap:'VSL ou taxi conventionné',ambulance:'Ambulance',individuel:'Véhicule individuel',commun:'Transport en commun'},'mode');
-  options('tapopts',{tap_non_partage:'État incompatible avec un transport partagé',tap_fauteuil:'Transport adapté dans le fauteuil roulant du patient'},'',true);
+  const CHU='CHU de Montpellier, Saint-Éloi, 80 av. Augustin Fliche, 34090 Montpellier';
+  options('situations',{hospitalisation:'Hospitalisation',ald_exo:'ALD exonérante',at_mp:'AT / MP',maternite:'Engagement maternité'});
+  $('hospitalisation').parentElement.title='Entrée ou sortie, y compris hospitalisation ambulatoire';
+  $('ald_exo').parentElement.title='ALD exonérante avec déficience ou incapacité';
+  options('modes',{tap:'VSL / taxi conventionné',ambulance:'Ambulance',individuel:'Véhicule personnel',commun:'En commun'},'mode');
+  options('tapopts',{tap_non_partage:'Partage médicalement impossible',tap_fauteuil:'Transport en fauteuil roulant'},'',true);
   options('ambopts',{amb_position:'Position allongée ou demi-assise',amb_surveillance:'Surveillance par une personne qualifiée',amb_oxygene:'Administration d’oxygène',amb_portage:'Brancardage ou portage',amb_asepsie:'Asepsie rigoureuse'},'',true);
   options('accoopts',{accompagnant:'Présence d’un accompagnant nécessaire'},'',true);
-  options('sens',{aller:'Domicile → soins',retour_seul:'Soins → domicile',personnalise:'Autre trajet'},'direction');
+  options('sens',{aller_retour:'Aller-retour',aller:'Aller seul',retour_seul:'Retour seul',personnalise:'Autre trajet'},'direction');
   for (const [id, label] of [['depart','Départ'],['arrivee','Arrivée']]) {
     $('libre').insertAdjacentHTML('beforeend','<div class="grid"><label>'+label+'<select id="'+id+'" style="display:block;width:100%;margin-top:5px"><option value="">Choisir…</option><option value="domicile">Domicile</option><option value="structure">Structure de soins</option><option value="autre">Autre lieu</option></select></label><label id="'+id+'bloc" hidden>Nom et adresse<input id="'+id+'_adresse" maxlength="78"></label></div>');
   }
-  options('retour',{aller_retour:'Aller-retour'},'',true);
-  $('retour').prepend($('aller_retour').parentElement);
+  options('libre',{ar_perso:'Aller-retour'},'',true);
   options('rare',{centre_rare:'Autre centre de référence pour une maladie rare'},'',true);
   for (const [id, label] of [['tiers','Accident causé par un tiers'],['exo','Exonération particulière du ticket modérateur'],['pension','Soins liés à une pension militaire d’invalidité']]) {
     $('questions').insertAdjacentHTML('beforeend','<div class="ask" role="group" aria-labelledby="'+id+'_caption"><span id="'+id+'_caption">'+label+'</span><div class="chips" id="'+id+'_choix"></div></div>');
@@ -585,11 +744,25 @@ function creerMoteur(ressources) {
     if(id==='tiers') $('questions').insertAdjacentHTML('beforeend','<label id="tiersbloc" hidden>Date de l’accident<input type="date" id="date_tiers"></label>');
   }
   options('urgences',{urgence_samu:'SAMU - centre 15',urgence_autre:'Autre urgence'});
+  function trajetHabituel(lieu=CHU){
+    $('aller_retour').checked=true;
+    $('tap').checked=true;
+    $('lieu').value=lieu;
+    $('nombre').value='01';
+    for (const k of ['amb_position','amb_surveillance','amb_oxygene','amb_portage','amb_asepsie','accompagnant','ar_perso']) $(k).checked=false;
+    for(const k of ['depart','arrivee','depart_adresse','arrivee_adresse']) $(k).value='';
+  }
+  function nombre(){
+    const n=val('nombre');
+    return /^\d{1,2}$/.test(n)?n.padStart(2,'0'):n;
+  }
   function lire(){
     actualiserDate();
     const v={patient:[val('nom').toLocaleUpperCase('fr-FR'),val('prenom')].filter(Boolean).join(' '),date:date('date'),ald_non_exo:false};
     for (const id of ['hospitalisation','ald_exo','at_mp','maternite','tap','individuel','commun','aller_retour','centre_rare','tiers_oui','tiers_non','exo_oui','exo_non','pension_oui','pension_non','urgence_samu','urgence_autre']) v[id]=on(id);
     for(const id of ['medecin','rpps','structure','adresse','finess','motif','nombre']) v[id]=val(id);
+    v.nombre=nombre();
+    v.aller_retour=on('aller_retour')||(on('personnalise')&&on('ar_perso'));
     for(const id of ['amb_position','amb_surveillance','amb_oxygene','amb_portage','amb_asepsie']) v[id]=on('ambulance') && on(id);
     for(const id of ['tap_fauteuil','tap_non_partage']) v[id]=v.tap && on(id);
     v.accompagnant=(v.individuel || v.commun) && on('accompagnant');
@@ -597,8 +770,8 @@ function creerMoteur(ressources) {
     v.date_at_mp=v.at_mp?date('date_at_mp'):'';
     v.urgence_precision=v.urgence_autre?val('urgence_precision'):'';
     for (const id of ['depart','arrivee']){
-      const dom=id==='depart'?'aller':'retour_seul';
-      const type=on('personnalise')?val(id):on(dom)?'domicile':on('aller')||on('retour_seul')?'structure':'';
+      const domicile=id==='depart'?(on('aller_retour')||on('aller')):on('retour_seul');
+      const type=on('personnalise')?val(id):domicile?'domicile':on('aller_retour')||on('aller')||on('retour_seul')?'structure':'';
       const texte=on('personnalise')?val(id+'_adresse'):val('lieu');
       v[id+'_domicile']=type==='domicile';
       v[id+'_structure']=type==='structure'?texte:'';
@@ -616,8 +789,10 @@ function creerMoteur(ressources) {
   function alerte(message=''){
     $('alerte').textContent=message;
     show('alerte',Boolean(message));
+    if(message && matchMedia('(max-width:900px)').matches)$('alerte').scrollIntoView({block:'nearest'});
   }
   function changeVolet(n){
+    if(volet!==n)$('apercu').replaceChildren();
     volet=n;
     for(const k of [1,2]) $('v'+k).setAttribute('aria-pressed',String(n===k));
     $('apercu').parentElement.scrollTop=0;
@@ -630,7 +805,7 @@ function creerMoteur(ressources) {
       try{
         const v=lire();
         if(volet===2){delete v.centre_rare;delete v.motif;}
-        $('apercu').innerHTML=window.Moteur.apercu(v,volet,reg());
+        window.Moteur.actualiser($('apercu'),v,volet,reg());
       }catch(e){$('apercu').replaceChildren();alerte(e.message);}
     });
   }
@@ -644,15 +819,29 @@ function creerMoteur(ressources) {
     show('ambopts',on('ambulance'));
     show('accoopts',on('individuel')||on('commun'));
     show('atblock',on('at_mp'));
-    show('lieubloc',on('aller')||on('retour_seul'));
+    const retour=on('retour_seul'), ar=on('aller_retour') || (on('personnalise')&&on('ar_perso'));
+    show('lieubloc',on('aller')||retour||on('aller_retour'));
+    $('lieubloc').classList.toggle('inverse',retour);
+    $('dom-label').textContent=retour?'Arrivée':'Départ';
+    $('soins-label').textContent=(retour?'Départ':'Arrivée')+' · Nom et adresse';
+    $('fleche').textContent=ar?'⇄':'→';
+    show('steloi',val('lieu')!==CHU);
+    $('countLabel').textContent=ar?'Allers-retours':'Transports';
+    $('moins').disabled=Number(val('nombre'))<=1;
+    $('plus').disabled=Number(val('nombre'))>=99;
+    $('trois_non').disabled=['tiers','exo','pension'].some(k=>on(k+'_oui'));
+    $('trois_non').title=$('trois_non').disabled?'Une réponse Oui est déjà sélectionnée. Modifiez-la directement si nécessaire.':'Appliquer Non aux trois questions ci-dessous';
+    $('recap-rare').textContent=[on('urgence_samu')?'Centre 15':'',on('urgence_autre')?'Autre urgence':'',on('centre_rare')?'Maladie rare':''].filter(Boolean).join(' · ');
+    $('recap-med').textContent=val('medecin');
+    $('mobilePrint').textContent=on('calage')?'Imprimer sur original':'Imprimer la maquette';
     show('libre',on('personnalise'));
     for (const id of ['depart','arrivee']) show(id+'bloc',['structure','autre'].includes(val(id)));
     show('tiersbloc',on('tiers_oui'));
     show('urgbloc',on('urgence_autre'));
     show('reglages',on('calage'));
     show('word',!on('calage'));
-    $('imprimer').querySelector('span').textContent=on('calage')?'Imprimer sur original':'Imprimer';
-    $('note').textContent=on('calage')?'Surimpression 11574*07. Le fond du formulaire reste vierge à l’écran.':'Maquette 11574*06 pour essais. Utilisez les originaux pour la démarche.';
+    $('imprimer').querySelector('span').textContent=on('calage')?'Imprimer sur original':'Imprimer la maquette';
+    $('note').textContent=on('calage')?'Seules les données seront imprimées. Signez les deux originaux.':'Maquette 11574*06 pour essai. Utilisez les originaux pour la démarche.';
     render();
   }
   function check(v,original){
@@ -697,22 +886,33 @@ function creerMoteur(ressources) {
     base={medecin:ctx.medecin?.nom||'',rpps:ctx.medecin?.rpps||'',structure:ctx.structure?.nom||'',adresse:ctx.structure?.adresse||'',finess:ctx.structure?.finess||'',lieu:ctx.lieu||''};
     form.reset();
     for(const [id,value] of Object.entries({...base,nom:ctx.patient?.nom||'',prenom:ctx.patient?.prenom||'',date:generique?'':today()}))$(id).value=value;
+    if(!generique)trajetHabituel(base.lieu||CHU);
+    $('particulier').open=false;
     $('date').parentElement.hidden=generique;
     $('date-info').textContent=generique?'Mode générique. Impression de maquette sans date de prescription.':'La date de prescription correspond au jour de délivrance. Signez les deux originaux à la main.';
     $('identite').open=!['medecin','rpps','structure','adresse','finess'].every(k=>val(k));
-    $('calage').checked=false;
+    const precedent=ctx.calage;
+    reglagesValides=!generique && precedent && [precedent.x,precedent.y].every(n=>Number.isFinite(n)&&Math.abs(n)<=10) ? {x:precedent.x,y:precedent.y} : null;
+    $('calage').checked=!!reglagesValides;
+    $('ajustements').open=!reglagesValides;
+    $('x').value=reglagesValides?.x??0;
+    $('y').value=reglagesValides?.y??0;
     $('volets').value='12';
     $('apercu').classList.remove('loupe');
     $('zoom').setAttribute('aria-pressed','false');
     $('zoom').textContent='Zoom +';
     refresh();changeVolet(1);
+    if(!generique && matchMedia('(pointer:fine)').matches)requestAnimationFrame(()=>{
+      const depart=!val('nom')?'nom':!val('prenom')?'prenom':'motif';
+      $(depart).focus({preventScroll:true});
+    });
   }
   function exemple(){
-    const previous=base, modeGenerique=generique;
+    const previous=base, modeGenerique=generique, ancien=calageValide();
     initialiser({generique:modeGenerique,patient:{nom:'Exemple',prenom:'Camille'},medecin:{nom:'Dr Robin TEST',rpps:'00000000000'},structure:{nom:'Centre hospitalier fictif',adresse:'10 rue de la Démonstration, 34000 Montpellier',finess:'000000000'},lieu:'Centre hospitalier fictif, 10 rue de la Démonstration, 34000 Montpellier'});
-    base=previous;demo=true;
-    for(const id of ['hospitalisation','tap','retour_seul','tiers_non','exo_non','pension_non'])$(id).checked=true;
-    $('motif').value='Exemple fictif. Retour après endoscopie ambulatoire. Aide humaine nécessaire pour les déplacements en raison de difficultés de marche.';
+    base=previous;demo=true;reglagesValides=ancien;
+    for(const id of ['hospitalisation','tap','aller_retour','tiers_non','exo_non','pension_non'])$(id).checked=true;
+    $('motif').value='Exemple fictif. Endoscopie ambulatoire. Aide humaine nécessaire pour les déplacements en raison de difficultés de marche.';
     refresh();
   }
   function reprise(){
@@ -738,24 +938,40 @@ function creerMoteur(ressources) {
       if(word){
         $('word').disabled=true;
         await window.Moteur.word(v,pages);
-      }else await window.Moteur.imprimer(v,pages,reg(test));
+      }else {
+        const options=reg(test);
+        await window.Moteur.imprimer(v,pages,options);
+        if(original&&!test)reglagesValides={x:options.x,y:options.y};
+      }
     }catch(e){alerte(e.message||'La génération a échoué. Vérifiez la saisie.');}
     finally{$('word').disabled=false;}
   }
   form.addEventListener('submit',e=>e.preventDefault());
   form.addEventListener('input',e=>{
+    if(e.target.id==='personnalise'&&!val('depart')&&!val('arrivee')){
+      const retour=$('lieubloc').classList.contains('inverse');
+      $('depart').value=retour?'structure':'domicile';
+      $('arrivee').value=retour?'domicile':'structure';
+      $(retour?'depart_adresse':'arrivee_adresse').value=val('lieu');
+      $('ar_perso').checked=$('fleche').textContent==='⇄';
+    }
+    if(e.target.name==='mode'){
+      if(!on('ambulance'))for(const k of ['amb_position','amb_surveillance','amb_oxygene','amb_portage','amb_asepsie'])$(k).checked=false;
+      if(!on('tap'))for(const k of ['tap_fauteuil','tap_non_partage'])$(k).checked=false;
+      if(on('tap')||on('ambulance'))$('accompagnant').checked=false;
+    }
     if(e.target.id==='urgence_samu'&&on('urgence_samu'))$('urgence_autre').checked=false;
     if(e.target.id==='urgence_autre'&&on('urgence_autre'))$('urgence_samu').checked=false;
     refresh();
   });
-  for (const id of ['calage','x','y'])$(id).addEventListener('input',refresh);
+  for (const id of ['calage','x','y'])$(id).addEventListener('input',()=>{
+    reglagesValides=null;
+    if(id==='calage')$('ajustements').open=true;
+    refresh();
+  });
   $('verifie').addEventListener('input',()=>alerte());
   $('volets').addEventListener('change',()=>{refresh();changeVolet(selected()[0]);});
   for(const n of [1,2]) $('v'+n).onclick=()=>{
-    if(!selected().includes(n)){
-      $('volets').value=String(n);
-      refresh();
-    }
     changeVolet(n);
   };
   $('zoom').onclick=()=>{
@@ -763,20 +979,43 @@ function creerMoteur(ressources) {
     $('zoom').setAttribute('aria-pressed',String(large));$('zoom').textContent=large?'Zoom −':'Zoom +';
   };
   $('steloi').onclick=()=>{
-    $('lieu').value='Hôpital Saint-Éloi, 80 avenue Augustin Fliche, 34090 Montpellier';
+    $('lieu').value=CHU;
     refresh();
   };
+  $('habituel').onclick=()=>{trajetHabituel();refresh();};
+  $('moins').onclick=()=>{ $('nombre').value=String(Math.max(1,(Number(val('nombre'))||1)-1)).padStart(2,'0');refresh(); };
+  $('plus').onclick=()=>{ $('nombre').value=String(Math.min(99,(Number(val('nombre'))||0)+1)).padStart(2,'0');refresh(); };
+  $('nombre').addEventListener('focus',()=> $('nombre').select());
+  $('nombre').addEventListener('click',()=> $('nombre').select());
+  $('nombre').addEventListener('blur',()=>{ $('nombre').value=nombre(); });
+  $('lieu').addEventListener('focus',()=>{if(val('lieu')===CHU)$('lieu').select()});
+  $('trois_non').onclick=()=>{
+    if(['tiers','exo','pension'].some(k=>on(k+'_oui')))return;
+    for(const k of ['tiers','exo','pension'])$(k+'_non').checked=true;
+    refresh();
+  };
+  $('imprimer').title='Imprimer avec Ctrl + Entrée ou ⌘ + Entrée';
+  $('mobilePrint').onclick=()=>{
+    if(on('calage')&&!on('verifie')){$('sortie').scrollIntoView();return;}
+    sortie('imprimer');
+  };
+  window.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&(e.key==='Enter'||e.key.toLowerCase()==='p')){
+      e.preventDefault();
+      if(!e.repeat)sortie('imprimer');
+    }
+  });
   $('exemple').onclick=()=>{
-    if(!demo&&(val('nom')||val('prenom')||val('motif')||form.querySelector('input:checked'))&&!window.confirm('Remplacer la saisie en cours par un exemple fictif ?'))return;
+    if(!demo&&(val('nom')||val('prenom')||val('motif')||form.querySelector('#situations input:checked,#questions input:checked'))&&!window.confirm('Remplacer la saisie en cours par un exemple fictif ?'))return;
     exemple();
   };
   $('nouveau').onclick=()=>{
     if(!demo)for(const id of Object.keys(base))if(id!=='lieu')base[id]=val(id);
-    initialiser({generique,medecin:{nom:base.medecin,rpps:base.rpps},structure:{nom:base.structure,adresse:base.adresse,finess:base.finess},lieu:base.lieu});
+    initialiser({generique,calage:demo?reglagesValides:calageValide(),medecin:{nom:base.medecin,rpps:base.rpps},structure:{nom:base.structure,adresse:base.adresse,finess:base.finess},lieu:base.lieu});
     $('nom').focus();
   };
   for(const id of ['word','imprimer','test'])$(id).onclick=()=>sortie(id);
-  window.DocHGETransport={initialiser,lire,exemple};
+  window.DocHGETransport={initialiser,lire,exemple,calageValide};
   initialiser();
 })();
 
